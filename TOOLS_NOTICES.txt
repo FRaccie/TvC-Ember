@@ -1,0 +1,46 @@
+TvC Ember Netplay - build tools notices
+=======================================
+
+This archive holds the tools that build tvc.exe on the player's PC from the player's own disc. They are the same
+tools TvC Stars' installer bundles, redistributed unchanged (only parts the build never uses may be left out). Nothing
+in it was made by TvC Ember, and nothing of the game is in it. Each tool keeps its own license; the texts are in the
+folders named below.
+
+toolchain\  (the "cmake-clang" Windows toolchain pack; toolchain\README.md lists its versions)
+  llvm-mingw (Martin Storsjo): LLVM, Clang, LLD, libc++, libunwind, compiler-rt and the mingw-w64 UCRT sysroot.
+    https://github.com/mstorsjo/llvm-mingw
+    LLVM: Apache License 2.0 with LLVM Exceptions - toolchain\LICENSE.TXT
+    mingw-w64 headers and runtime (ZPL 2.1, public domain, MIT and other permissive terms per file), winpthreads (MIT):
+      toolchain\x86_64-w64-mingw32\share\mingw32\COPYING*.txt
+  CMake 3.31 (Kitware and contributors) - BSD 3-Clause. https://cmake.org/ - licenses\CMake-Copyright.txt
+  Ninja (Google and contributors) - Apache License 2.0. https://ninja-build.org/ - licenses\Ninja-Apache-2.0.txt
+  CPython (Python Software Foundation) - PSF License Agreement, with the licenses of the parts it bundles (OpenSSL,
+    libffi, Tcl/Tk, zlib, bzip2, xz, SQLite, expat, pip and its vendored packages). https://www.python.org/
+    - toolchain\python\LICENSE.txt and the license files under toolchain\python
+  SDL 3 and zlib headers/libraries in the sysroot - zlib License (toolchain\x86_64-w64-mingw32\include\SDL3\SDL_copying.h)
+  If present (the build does not use them): GNU Make (GPL-3.0-or-later, toolchain\share\make\COPYING.txt), BusyBox-w32
+    (GPL-2.0-only, toolchain\busybox\LICENSE.txt), gendef (GPL-3.0-or-later), widl (LGPL-2.1-or-later), LLDB (Apache-2.0
+    with LLVM Exceptions).
+
+dolphin\DolphinTool.exe  (reads the player's disc image)
+  Dolphin Emulator project, official Windows x64 release 2609b (tag 2609b, commit
+  3a5b3743b18da3e8f04cbc44f20dc50fbd3a9ef3), unchanged. https://dolphin-emu.org/ - dolphin\SOURCE.txt has the
+  download, the hashes and the source revisions.
+  Dolphin: GNU General Public License version 2 or later (dolphin\COPYING). The binary links FFmpeg built with
+  --enable-gpl --enable-version3, so DolphinTool.exe as a whole is distributed under the GNU General Public License
+  version 3 (dolphin\Licenses\GPL-3.0.txt); dolphin\Licenses\ also holds the other texts the Dolphin release carries.
+  The complete corresponding source code (Dolphin at tag 2609b with its submodules, and the FFmpeg revision its
+  libraries were built from) is published with every TvC Ember release that carries these tools, as the release asset
+  dolphin-2609b-source.tar.xz. It is also available from https://github.com/dolphin-emu/dolphin/tree/2609b, and from
+  the TvC Ember project on request (see the release page) for at least three years from this release.
+  DolphinTool.exe needs the Microsoft Visual C++ runtime (x64), 14.51 or later, as Dolphin itself does (see vcredist\).
+
+vcredist\vc_redist.x64.exe  (the Microsoft Visual C++ runtime that DolphinTool.exe and TvC Ember's overlay need)
+  Microsoft Visual C++ v14 Redistributable (x64) 14.52.37029.0, unchanged, from Microsoft's permalink
+  https://aka.ms/vc14/vc_redist.x64.exe; sha256 9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9,
+  Authenticode-signed by Microsoft Corporation. (c) Microsoft Corporation. Redistributed unmodified as Microsoft permits
+  for programs that need it, under the Microsoft Software License Terms for the Microsoft Visual C++ Redistributable
+  (shown by the package; https://visualstudio.microsoft.com/license-terms/). Setup runs it only when the runtime is
+  missing or older than 14.51, with Windows' permission. vcredist\SOURCE.txt has the details.
+
+licenses\ holds the license texts the tools' own folders do not carry (CMake, Ninja).
