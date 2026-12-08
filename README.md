@@ -14,9 +14,8 @@ recompilation, and adds **Ember**: the in-game menu, rooms and rollback netplay 
 
 ## Quick start
 
-1. Download **`TvC_Ember_Setup.exe`** from the newest release on [Releases](https://github.com/FRaccie/TvC-Ember/releases)
-   (the betas are marked Pre-release) and run it. It is not code-signed yet: if Windows SmartScreen warns, click **More info**,
-   then **Run anyway**.
+1. Download **`TvC_Ember_Setup.exe`** from the [latest release](https://github.com/FRaccie/TvC-Ember/releases/latest) and run
+   it. It is not code-signed yet: if Windows SmartScreen warns, click **More info**, then **Run anyway**.
 2. **Install** (for your Windows user, no administrator rights; default `%LOCALAPPDATA%\Programs\TvC Ember`).
 3. **Set up the game:** pick your disc image, extracted disc or TvC Stars install. The disc is checked first; then the
    release is downloaded and checked, and the game is built on your PC (a few minutes). If your PC lacks the Microsoft
