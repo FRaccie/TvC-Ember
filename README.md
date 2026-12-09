@@ -20,7 +20,7 @@ recompilation, and adds **Ember**: the in-game menu, rooms and rollback netplay 
 3. **Set up the game:** pick your disc image, extracted disc or TvC Stars install. The disc is checked first; then the
    release is downloaded and checked, and the game is built on your PC (a few minutes). If your PC lacks the Microsoft
    Visual C++ runtime, setup installs Microsoft's own and Windows asks for your permission.
-4. On the very first start, the game offers to create your save: **press Up, then A**.
+4. On the very first start the game has no save yet: TvC Ember creates it for you in a few seconds (since 0.1.0-beta.4).
 5. **PLAY.** TvC Ember Setup keeps the game and itself up to date (it shows each release's notes first).
 
 The build takes about 3 minutes on a recent PC; setup shows its progress, the elapsed time and about how many minutes are
